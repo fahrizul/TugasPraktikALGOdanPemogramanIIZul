@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Sistem Mahasiswa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+        }
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .navbar-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .navbar-left img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(255,255,255,0.3);
+            padding: 2px;
+            background: white;
+            transition: transform 0.3s ease;
+        }
+        .navbar-left img:hover {
+            transform: scale(1.1) rotate(-5deg);
+        }
+        .navbar h1 {
+            font-size: 24px;
+            font-weight: 700;
+        }
+        .navbar .user-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .navbar .user-info span {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        .btn-logout {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        .btn-logout:hover {
+            background: white;
+            color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+        .card h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+        .form-inline {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .form-inline input {
+            flex: 1;
+            min-width: 200px;
+            padding: 10px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s;
+            outline: none;
+        }
+        .form-inline input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+        }
+        .btn {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        .btn-success {
+            background: #6bcb77;
+            color: white;
+        }
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(107, 203, 119, 0.3);
+        }
+        .btn-danger {
+            background: #ff6b6b;
+            color: white;
+            padding: 5px 15px;
+            font-size: 12px;
+        }
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+        }
+        .btn-warning {
+            background: #ffd93d;
+            color: #333;
+        }
+        .btn-warning:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 217, 61, 0.3);
+        }
+        .table-wrapper {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        table thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        table th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        table tbody tr:hover {
+            background: #f8f9ff;
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .badge-success {
+            background: #d4edda;
+            color: #155724;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            color: #999;
+        }
+        .empty-state .icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+        .sort-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .flash-message {
+            padding: 15px;
+            background: #d4edda;
+            color: #155724;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        .search-section {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: flex-end;
+        }
+        .nim-error {
+            color: #ff6b6b;
+            font-size: 14px;
+            margin-top: 10px;
+            display: none;
+        }
+        .total-data {
+            margin-top: 15px;
+            color: #666;
+            font-size: 14px;
+        }
+        .total-data strong {
+            color: #667eea;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 20px;
+            }
+            .navbar h1 {
+                font-size: 18px;
+            }
+            .navbar-left img {
+                width: 35px;
+                height: 35px;
+            }
+            .container {
+                padding: 0 10px;
+            }
+            .card {
+                padding: 20px;
+            }
+            .form-inline {
+                flex-direction: column;
+            }
+            .form-inline input {
+                min-width: 100%;
+            }
+            .search-section {
+                flex-direction: column;
+            }
+            .sort-buttons {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-left">
+            <!-- Logo di sini -->
+            <img src="{{ url_for('static', filename='images/kartika.png') }}" 
+                 alt="Logo Sistem Mahasiswa"
+                 onerror="this.style.display='none'">
+            <h1> Sistem Manajemen Mahasiswa</h1>
+        </div>
+        <div class="user-info">
+            <span>👤 {{ session.get('user', 'User') }}</span>
+            <a href="/logout" class="btn-logout">🚪 Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div id="flash" class="flash-message"></div>
+
+        <!-- Form Tambah Data -->
+        <div class="card">
+            <h2>➕ Tambah Mahasiswa</h2>
+            <form method="POST" action="/tambah" class="form-inline" onsubmit="return validateNIM()">
+                <input type="text" name="nim" id="nim" placeholder="NIM (8 digit)" required pattern="\d{8}" maxlength="8">
+                <input type="text" name="nama" placeholder="Nama Mahasiswa" required>
+                <input type="text" name="jurusan" placeholder="Jurusan" required>
+                <button type="submit" class="btn btn-success">➕ Tambah Data</button>
+            </form>
+            <div id="nimError" class="nim-error">⚠️ NIM harus 8 digit angka!</div>
+        </div>
+
+        <!-- Fitur Pencarian dan Sorting -->
+        <div class="card">
+            <h2>🔍 Pencarian & Pengurutan</h2>
+            <div class="search-section">
+                <form method="POST" action="/cari" class="form-inline" style="flex: 1;">
+                    <input type="text" name="nim" placeholder="Cari berdasarkan NIM..." required>
+                    <button type="submit" class="btn btn-primary">🔍 Cari</button>
+                </form>
+                <div class="sort-buttons">
+                    <a href="/bubble" class="btn btn-warning">🔄 Bubble Sort</a>
+                    <a href="/selection" class="btn btn-warning">🔄 Selection Sort</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabel Data -->
+        <div class="card">
+            <h2>📊 Data Mahasiswa</h2>
+            <div class="table-wrapper">
+                {% if data %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>NIM</th>
+                            <th>Nama</th>
+                            <th>Jurusan</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in data %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td><strong>{{ row[0] }}</strong></td>
+                            <td>{{ row[1] }}</td>
+                            <td><span class="badge badge-success">{{ row[2] }}</span></td>
+                            <td>
+                                <a href="/hapus/{{ row[0] }}" class="btn btn-danger" onclick="return confirm('⚠️ Yakin ingin menghapus data ini?')">🗑️ Hapus</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                <div class="total-data">
+                    📌 Total Data: <strong>{{ data|length }}</strong> mahasiswa
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <div class="icon">📭</div>
+                    <h3>Belum ada data mahasiswa</h3>
+                    <p>Tambahkan data mahasiswa pertama Anda!</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function validateNIM() {
+            const nim = document.getElementById('nim').value;
+            const errorDiv = document.getElementById('nimError');
+            
+            if (!/^\d{8}$/.test(nim)) {
+                errorDiv.style.display = 'block';
+                setTimeout(() => {
+                    errorDiv.style.display = 'none';
+                }, 3000);
+                return false;
+            }
+            errorDiv.style.display = 'none';
+            return true;
+        }
+
+        // Tampilkan flash message jika ada
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const msg = urlParams.get('message');
+            if (msg) {
+                const flash = document.getElementById('flash');
+                flash.textContent = msg;
+                flash.style.display = 'block';
+                setTimeout(() => {
+                    flash.style.display = 'none';
+                }, 3000);
+            }
+        };
+    </script>
+</body>
+</html>
